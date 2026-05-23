@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diễn đàn Kinh tế Di sản 2026 - Báo Lao Động</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#8A1538',      // Đỏ trầm báo chí
+                            gold: '#C5A059',     // Vàng đồng
+                            dark: '#1e293b',     // Xanh di sản (Slate 800)
+                            brown: '#4a3424',    // Nâu đất
+                            light: '#FDFBF7'     // Kem sáng
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome (NO SVG Rule) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #FDFBF7; }
+        h1, h2, h3, .font-serif { font-family: 'Playfair Display', serif; }
+        
+        /* Smooth Scrolling */
+        html { scroll-behavior: smooth; }
+
+        /* Chart Container Styling (Mandatory) */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container { height: 400px; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FDFBF7; }
+        ::-webkit-scrollbar-thumb { background: #8A1538; border-radius: 4px; }
+    </style>
+</head>
+<body class="text-gray-800 antialiased">
+
+    <!-- Chosen Palette: Red (#8A1538), Gold (#C5A059), Slate (#1e293b), Brown (#4a3424), Cream (#FDFBF7) -->
+    <!-- Application Structure Plan: 
+         1. Sticky Nav (Điều hướng nhanh)
+         2. Hero (Tạo ấn tượng, 2 luồng CTA chính: Vote & Tài trợ)
+         3. 5T Principles (Giáo dục thị trường nhanh)
+         4. Live Voting Hub (Tạo tương tác, FOMO với data động)
+         5. E-Magazine (Storytelling, chiều sâu chuyên đề)
+         6. Interactive OCOP Space (Chuyển đổi thương mại, lọc data)
+         7. B2B Sponsorship (Tích hợp Chart.js chứng minh Media Value để chốt Lead) 
+         -> Luồng này tạo "Invisible Funnel" dẫn dắt từ Đọc -> Tương tác -> Mua sắm/Đầu tư. -->
+    <!-- Visualization & Content Choices: 
+         - Bar Chart (Chart.js) ở phần B2B để so sánh 'Lượt tiếp cận dự kiến', thuyết phục nhà tài trợ.
+         - Filterable Grid ở không gian OCOP để người dùng dễ khám phá.
+         - NO SVG/Mermaid used. Only FontAwesome and Canvas. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur shadow-sm border-b border-gray-100 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-brand-red flex items-center justify-center font-bold text-white text-xl rounded-sm">LĐ</div>
+                    <div class="font-serif font-bold text-xl text-brand-red leading-tight">
+                        BÁO LAO ĐỘNG <br/><span class="text-xs font-sans text-gray-500 font-normal tracking-widest">CHIẾN DỊCH DI SẢN 2026</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-8 text-sm font-bold text-gray-600 tracking-wide">
+                    <a href="#binh-chon" class="hover:text-brand-red transition-colors">BÌNH CHỌN</a>
+                    <a href="#chuyen-de" class="hover:text-brand-red transition-colors">E-MAGAZINE</a>
+                    <a href="#ocop" class="hover:text-brand-red transition-colors">KHÔNG GIAN OCOP</a>
+                    <a href="#tai-tro" class="hover:text-brand-red transition-colors">TÀI TRỢ & MOU</a>
+                </div>
+                <div class="hidden md:flex">
+                    <a href="#tai-tro" class="bg-brand-red text-white px-6 py-2 rounded font-bold hover:bg-red-900 transition-all shadow-md">
+                        Đăng ký Đồng hành
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. HERO SECTION -->
+    <section class="relative pt-20 pb-32 flex items-center min-h-[90vh] bg-brand-dark overflow-hidden">
+        <div class="absolute inset-0 z-0 bg-cover bg-center opacity-30 mix-blend-overlay" style="background-image: url('https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-brand-dark via-brand-dark/90 to-transparent"></div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-start mt-10">
+            <div class="inline-flex items-center gap-2 px-4 py-2 bg-brand-gold/20 border border-brand-gold/50 rounded-full text-brand-gold text-xs font-bold tracking-widest mb-6 uppercase">
+                <i class="fa-solid fa-circle text-[8px] animate-pulse"></i> Diễn đàn cấp quốc gia 2026
+            </div>
+            
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-serif font-bold text-white leading-tight max-w-4xl mb-6">
+                KINH TẾ DI SẢN: TỪ DẤU ẤN NGHÌN NĂM ĐẾN <span class="text-brand-gold">CHUỖI GIÁ TRỊ TỶ ĐÔ</span>
+            </h1>
+            
+            <p class="text-lg md:text-xl text-gray-300 max-w-2xl mb-10 leading-relaxed font-light border-l-4 border-brand-red pl-6">
+                Nghịch lý dòng tiền: Ai bảo tồn, ai khai thác, ai hưởng lợi? Thiết kế lại một chuỗi giá trị công bằng hơn để bản sắc không chỉ là ký ức, mà là sinh kế bền vững.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+                <a href="#binh-chon" class="flex items-center justify-center gap-3 bg-brand-red text-white px-8 py-4 rounded font-bold hover:bg-red-900 transition-all shadow-lg text-lg group">
+                    <i class="fa-solid fa-check-to-slot group-hover:-translate-y-1 transition-transform"></i>
+                    Bình chọn Điểm đến
+                </a>
+                <a href="#tai-tro" class="flex items-center justify-center gap-3 bg-transparent border border-white text-white px-8 py-4 rounded font-bold hover:bg-white hover:text-brand-dark transition-all text-lg">
+                    <i class="fa-solid fa-handshake"></i>
+                    Dành cho Doanh nghiệp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. BỘ NGUYÊN TẮC 5T -->
+    <section class="py-12 bg-white relative z-20 -mt-16 mx-4 sm:mx-8 md:mx-auto max-w-6xl rounded-xl shadow-2xl border border-gray-100">
+        <div class="px-6">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-6 md:gap-4 divide-x divide-gray-100">
+                <div class="flex flex-col items-center text-center px-2 group">
+                    <div class="w-12 h-12 bg-brand-light rounded-full flex items-center justify-center text-brand-gold text-xl group-hover:bg-brand-gold group-hover:text-white transition-colors mb-3">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-sm">Tôn trọng</h3>
+                    <p class="text-[11px] text-gray-500 mt-1">Bảo vệ tính xác thực</p>
+                </div>
+                <div class="flex flex-col items-center text-center px-2 group">
+                    <div class="w-12 h-12 bg-brand-light rounded-full flex items-center justify-center text-brand-gold text-xl group-hover:bg-brand-gold group-hover:text-white transition-colors mb-3">
+                        <i class="fa-solid fa-compass-drafting"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-sm">Thiết kế</h3>
+                    <p class="text-[11px] text-gray-500 mt-1">Trải nghiệm tiêu chuẩn</p>
+                </div>
+                <div class="flex flex-col items-center text-center px-2 group">
+                    <div class="w-12 h-12 bg-brand-light rounded-full flex items-center justify-center text-brand-gold text-xl group-hover:bg-brand-gold group-hover:text-white transition-colors mb-3">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-sm">Thị trường</h3>
+                    <p class="text-[11px] text-gray-500 mt-1">Phân phối hiện đại</p>
+                </div>
+                <div class="flex flex-col items-center text-center px-2 group">
+                    <div class="w-12 h-12 bg-brand-light rounded-full flex items-center justify-center text-brand-gold text-xl group-hover:bg-brand-gold group-hover:text-white transition-colors mb-3">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-sm">Tái đầu tư</h3>
+                    <p class="text-[11px] text-gray-500 mt-1">Quay lại bảo tồn</p>
+                </div>
+                <div class="flex flex-col items-center text-center px-2 group col-span-2 md:col-span-1">
+                    <div class="w-12 h-12 bg-brand-light rounded-full flex items-center justify-center text-brand-gold text-xl group-hover:bg-brand-gold group-hover:text-white transition-colors mb-3">
+                        <i class="fa-solid fa-people-group"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-sm">Trách nhiệm</h3>
+                    <p class="text-[11px] text-gray-500 mt-1">Sinh kế cộng đồng</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. CỔNG BÌNH CHỌN (Dynamic Real-time Simulator) -->
+    <section id="binh-chon" class="py-24 bg-brand-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row justify-between items-end mb-12 gap-6">
+                <div class="max-w-2xl">
+                    <span class="text-brand-red font-bold tracking-widest text-sm uppercase"><i class="fa-solid fa-fire text-orange-500"></i> Đang diễn ra</span>
+                    <h2 class="text-3xl md:text-5xl font-serif font-bold text-gray-900 mt-2 mb-4">
+                        ĐIỂM ĐẾN DI SẢN VIỆT NAM 2026
+                    </h2>
+                    <p class="text-gray-600 text-lg">
+                        Theo bạn, điểm đến nào đang làm tốt nhất bài toán "Bảo tồn & Sinh kế"? Hãy dùng quyền công chúng để giám sát và định hướng dòng tiền di sản.
+                    </p>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200 flex items-center gap-6">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-brand-red" id="total-votes">53,105</div>
+                        <div class="text-[10px] text-gray-500 uppercase tracking-widest font-bold">Tổng lượt Vote</div>
+                    </div>
+                    <div class="w-px h-10 bg-gray-200"></div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-brand-gold animate-pulse"><i class="fa-solid fa-satellite-dish"></i> LIVE</div>
+                        <div class="text-[10px] text-gray-500 uppercase tracking-widest font-bold">Thời gian thực</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Bảng Xếp Hạng -->
+                <div class="lg:col-span-2 bg-white rounded-xl shadow-md border border-gray-100 p-6 md:p-8">
+                    <h3 class="text-xl font-bold text-gray-900 mb-8 flex items-center gap-2 border-b pb-4">
+                        <i class="fa-solid fa-trophy text-brand-gold"></i> Bảng Xếp Hạng Tiêu Biểu
+                    </h3>
+                    
+                    <div class="space-y-8" id="voting-list">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- Tiêu chí -->
+                <div class="bg-brand-dark rounded-xl shadow-lg p-8 text-white relative overflow-hidden">
+                    <div class="absolute -top-20 -right-20 w-64 h-64 bg-brand-red blur-[100px] rounded-full opacity-40 pointer-events-none"></div>
+                    <h3 class="text-xl font-bold mb-8 flex items-center gap-2 border-b border-gray-700 pb-4 relative z-10">
+                        <i class="fa-solid fa-clipboard-check text-brand-gold"></i> Tiêu chí Đánh giá
+                    </h3>
+                    <ul class="space-y-6 relative z-10">
+                        <li class="flex gap-4">
+                            <div class="mt-1 text-brand-gold"><i class="fa-solid fa-circle-check"></i></div>
+                            <div>
+                                <h4 class="font-bold text-lg">Bảo tồn nguyên gốc</h4>
+                                <p class="text-gray-400 text-sm mt-1">Không thương mại hóa thô bạo, không làm sai lệch nghi lễ văn hóa.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <div class="mt-1 text-brand-gold"><i class="fa-solid fa-circle-check"></i></div>
+                            <div>
+                                <h4 class="font-bold text-lg">Tái đầu tư cộng đồng</h4>
+                                <p class="text-gray-400 text-sm mt-1">Doanh thu được trích lập minh bạch quay lại phục vụ bảo tồn và sinh kế.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <div class="mt-1 text-brand-gold"><i class="fa-solid fa-circle-check"></i></div>
+                            <div>
+                                <h4 class="font-bold text-lg">Trải nghiệm xanh (ESG)</h4>
+                                <p class="text-gray-400 text-sm mt-1">Kiểm soát rác thải, tôn trọng sức chứa môi trường tại điểm đến.</p>
+                            </div>
+                        </li>
+                    </ul>
+                    <button class="mt-8 w-full border border-brand-gold text-brand-gold py-3 rounded hover:bg-brand-gold hover:text-brand-dark transition-colors font-bold text-sm">
+                        XEM ĐẦY ĐỦ BỘ TIÊU CHÍ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. E-MAGAZINE (Interactive Content) -->
+    <section id="chuyen-de" class="py-24 bg-white border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-gold font-bold tracking-widest text-sm uppercase mb-2 block">
+                    <i class="fa-solid fa-book-open-reader"></i> Chuyên đề Báo chí Hậu kỳ
+                </span>
+                <h2 class="text-3xl md:text-5xl font-serif font-bold text-gray-900 mb-6">
+                    AI BẢO TỒN, AI KHAI THÁC, AI HƯỞNG LỢI?
+                </h2>
+                <p class="text-gray-600 text-lg">
+                    Loạt bài điều tra sắc sảo bóc tách nghịch lý dòng tiền của kinh tế di sản. 
+                </p>
+            </div>
+
+            <!-- Tabs Navigation cho 7 Chương -->
+            <div class="flex overflow-x-auto gap-2 mb-8 pb-4 scrollbar-hide justify-start md:justify-center" id="chapter-tabs">
+                <button class="ch-tab active px-6 py-2 rounded-full border-2 border-brand-red bg-brand-red text-white font-bold whitespace-nowrap" data-target="c1">Chương 1</button>
+                <button class="ch-tab px-6 py-2 rounded-full border-2 border-gray-200 text-gray-500 font-bold hover:border-brand-red hover:text-brand-red whitespace-nowrap transition-colors" data-target="c2">Chương 2</button>
+                <button class="ch-tab px-6 py-2 rounded-full border-2 border-gray-200 text-gray-500 font-bold hover:border-brand-red hover:text-brand-red whitespace-nowrap transition-colors" data-target="c3">Chương 3</button>
+            </div>
+
+            <!-- Nọi dung Tabs -->
+            <div class="bg-brand-light rounded-2xl p-8 md:p-12 border border-gray-200 shadow-sm relative overflow-hidden">
+                <i class="fa-solid fa-quote-right absolute top-8 right-8 text-8xl text-brand-gold/10"></i>
+                
+                <!-- Content 1 -->
+                <div id="c1" class="ch-content block">
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <h3 class="text-2xl font-serif font-bold text-brand-red mb-4">Nghịch lý dòng tiền: Tài nguyên nhiều, cơ chế tái đầu tư ở đâu?</h3>
+                            <p class="text-gray-700 leading-relaxed mb-4">Việt Nam sở hữu hệ thống di sản phong phú, nhưng tài nguyên vẫn chủ yếu nằm ở tầng "tham quan - chụp ảnh", chưa chuyển hóa thành sản phẩm giá trị gia tăng cao.</p>
+                            <p class="text-gray-700 leading-relaxed font-bold">4 Điểm nghẽn cốt lõi:</p>
+                            <ul class="list-disc pl-5 mt-2 text-gray-600 space-y-2">
+                                <li>Tài nguyên nhiều, sản phẩm ít.</li>
+                                <li>Khách đến đông, chi tiêu chưa cao.</li>
+                                <li>Doanh thu có, nhưng cơ chế tái đầu tư chưa rõ.</li>
+                                <li>Cộng đồng tham gia, nhưng chưa luôn là chủ thể hưởng lợi.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-6 border-l-4 border-brand-gold shadow-md">
+                            <p class="font-serif text-lg italic text-gray-800">"Nếu di sản tạo ra giá trị kinh tế nhưng cộng đồng chủ thể không được hưởng lợi tương xứng, đó không còn là phát huy di sản bền vững."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content 2 -->
+                <div id="c2" class="ch-content hidden">
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <h3 class="text-2xl font-serif font-bold text-brand-red mb-4">Ranh giới đỏ: Đừng biến cộng đồng thành phông nền</h3>
+                            <p class="text-gray-700 leading-relaxed mb-4">Phát huy di sản không đồng nghĩa với thương mại hóa bằng mọi giá. Nguy cơ lớn nhất không phải là thiếu khách, mà là sân khấu hóa cực đoan, làm sai lệch thực hành văn hóa.</p>
+                        </div>
+                        <div class="bg-brand-dark text-white p-6 rounded shadow-md">
+                            <h4 class="font-bold text-brand-gold mb-3 uppercase text-sm"><i class="fa-solid fa-triangle-exclamation"></i> Ranh giới đỏ</h4>
+                            <ul class="space-y-2 text-sm text-gray-300">
+                                <li>- Không làm sai lệch nghi lễ, tín ngưỡng.</li>
+                                <li>- Không sử dụng hình ảnh thiêng để quảng cáo.</li>
+                                <li>- Không độc quyền hóa tài nguyên văn hóa công cộng.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content 3 -->
+                <div id="c3" class="ch-content hidden">
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <h3 class="text-2xl font-serif font-bold text-brand-red mb-4">Di sản phải trở thành Sản phẩm có thể bán</h3>
+                            <p class="text-gray-700 leading-relaxed mb-4">Tài nguyên không tự động sinh lời. Một di sản muốn tạo giá trị cần 5 yếu tố: Câu chuyện, Thiết kế, Trải nghiệm, Tiêu chuẩn và Kênh phân phối.</p>
+                        </div>
+                        <div class="flex items-center justify-center bg-white p-6 rounded border border-gray-200">
+                            <div class="text-center font-bold text-sm text-gray-600">
+                                <span class="text-brand-red">Tài nguyên</span> <i class="fa-solid fa-arrow-right mx-2"></i> 
+                                <span class="text-brand-gold">Thiết kế SP</span> <i class="fa-solid fa-arrow-right mx-2"></i> 
+                                <span class="text-brand-red">Doanh thu</span> <i class="fa-solid fa-arrow-right mx-2"></i> 
+                                <span class="text-brand-gold">Tái đầu tư</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 text-center">
+                <button class="text-gray-500 hover:text-brand-red font-bold underline underline-offset-4 transition-colors">
+                    Đọc tiếp Chương 4,5,6,7 trong Bản Full E-Magazine
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. KHÔNG GIAN OCOP (Interactive Filter Grid) -->
+    <section id="ocop" class="py-24 bg-brand-brown relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#C5A059 1.5px, transparent 1.5px); background-size: 24px 24px;"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 border-b border-white/20 pb-8">
+                <div class="max-w-xl text-white">
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold mb-4 text-[#e7d8b5]">
+                        TỪ DI SẢN ĐẾN SINH KẾ (OCOP)
+                    </h2>
+                    <p class="text-gray-300">
+                        Mua sắm có trách nhiệm. Trải nghiệm các sản phẩm bản địa được tuyển chọn, góp phần trực tiếp tạo sinh kế cho làng nghề.
+                    </p>
+                </div>
+                
+                <!-- JS Filter Buttons -->
+                <div class="mt-6 md:mt-0 flex gap-2 overflow-x-auto pb-2" id="ocop-filters">
+                    <button class="px-4 py-2 bg-brand-gold text-brand-dark font-bold rounded-sm text-sm whitespace-nowrap filter-btn active" data-filter="all">Tất cả</button>
+                    <button class="px-4 py-2 border border-white/30 text-white font-bold rounded-sm text-sm whitespace-nowrap hover:bg-white/10 filter-btn" data-filter="craft">Thủ công</button>
+                    <button class="px-4 py-2 border border-white/30 text-white font-bold rounded-sm text-sm whitespace-nowrap hover:bg-white/10 filter-btn" data-filter="food">Đặc sản/Trà</button>
+                </div>
+            </div>
+
+            <!-- Grid Rendered via JS -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6" id="ocop-grid">
+                <!-- Items -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. ĐỐI TÁC & HỒ SƠ TÀI TRỢ (B2B Conversion with Chart.js) -->
+    <section id="tai-tro" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-start">
+                
+                <!-- Value Proposition & Chart -->
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-gray-900 mb-6">
+                        GIÁ TRỊ ĐỒNG HÀNH DOANH NGHIỆP
+                    </h2>
+                    <p class="text-gray-600 text-lg mb-8">
+                        Khẳng định trách nhiệm xã hội (ESG) và tiếp cận tệp khách hàng cao cấp thông qua hệ sinh thái truyền thông khổng lồ của Báo Lao Động.
+                    </p>
+                    
+                    <!-- CHART CONTAINER (Mandatory Implementation) -->
+                    <div class="mb-8 p-6 bg-brand-light rounded-xl border border-gray-200">
+                        <h4 class="font-bold text-center text-sm text-gray-600 mb-4 uppercase tracking-widest">Dự phóng Lượt Tiếp Cận (Media Reach)</h4>
+                        <div class="chart-container">
+                            <canvas id="mediaChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-brand-red mt-1"></i>
+                            <p class="text-sm text-gray-600"><strong>Gói Đồng Hành Xanh:</strong> Dành cho doanh nghiệp SMEs/OCOP (10-40 triệu).</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-brand-red mt-1"></i>
+                            <p class="text-sm text-gray-600"><strong>Cơ hội MOU:</strong> Tham gia ký kết trực tiếp với Cục Du lịch & Địa phương.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Smart Form -->
+                <div class="bg-white p-8 md:p-10 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-gray-100">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Nhận Hồ Sơ Tài Trợ</h3>
+                    <p class="text-sm text-gray-500 mb-8">Hệ thống tự động gửi file PDF chi tiết các Gói Kim Cương, Vàng, Bạc qua Email.</p>
+                    
+                    <form id="sponsor-form" onsubmit="event.preventDefault(); alert('Cảm ơn Quý Doanh nghiệp! Hồ sơ đã được gửi qua email.');">
+                        <div class="space-y-5">
+                            <div class="grid grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1">Họ tên *</label>
+                                    <input type="text" required class="w-full bg-gray-50 border border-gray-200 rounded px-4 py-3 text-sm focus:outline-none focus:border-brand-red focus:bg-white">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-700 mb-1">Chức vụ *</label>
+                                    <input type="text" required class="w-full bg-gray-50 border border-gray-200 rounded px-4 py-3 text-sm focus:outline-none focus:border-brand-red focus:bg-white">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Đơn vị / Doanh nghiệp *</label>
+                                <input type="text" required class="w-full bg-gray-50 border border-gray-200 rounded px-4 py-3 text-sm focus:outline-none focus:border-brand-red focus:bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Email Công ty *</label>
+                                <input type="email" required class="w-full bg-gray-50 border border-gray-200 rounded px-4 py-3 text-sm focus:outline-none focus:border-brand-red focus:bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-700 mb-1">Gói quan tâm</label>
+                                <select class="w-full bg-gray-50 border border-gray-200 rounded px-4 py-3 text-sm focus:outline-none focus:border-brand-red focus:bg-white cursor-pointer">
+                                    <option>Gói Kim Cương (Trải nghiệm VVIP)</option>
+                                    <option>Gói Vàng / Bạc</option>
+                                    <option>Gói Đồng hành Xanh (SMEs)</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="w-full bg-brand-red text-white font-bold rounded px-4 py-4 mt-4 hover:bg-red-900 transition-colors shadow-lg flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i> TẢI HỒ SƠ TÀI TRỢ (PDF)
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-dark text-gray-400 py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8">
+            <div>
+                <div class="font-serif font-bold text-2xl text-white mb-4">BÁO LAO ĐỘNG</div>
+                <p class="text-sm leading-relaxed mb-4">Cơ quan ngôn luận của Tổng Liên đoàn Lao động Việt Nam. Đơn vị tổ chức độc quyền chuỗi Diễn đàn Kinh tế Di sản & Bình chọn Điểm đến Du lịch 2026.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase tracking-wider text-sm">Liên hệ Ban Tổ chức</h4>
+                <p class="text-sm"><i class="fa-solid fa-location-dot mr-2"></i> 06 Phạm Văn Bạch, Cầu Giấy, Hà Nội</p>
+                <p class="text-sm mt-2"><i class="fa-solid fa-envelope mr-2"></i> info@laodong.vn</p>
+                <p class="text-sm mt-2"><i class="fa-solid fa-phone mr-2"></i> Hotline: 09xx.xxx.xxx</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase tracking-wider text-sm">Cơ quan Chỉ đạo</h4>
+                <p class="text-sm mb-1">Bộ Văn hóa, Thể thao và Du lịch</p>
+                <p class="text-sm">Cục Du lịch Quốc gia Việt Nam</p>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-gray-800 text-sm text-center">
+            &copy; 2026 Báo Lao Động. Mọi quyền được bảo lưu.
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- 1. NAVBAR SCROLL EFFECT ---
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('py-0', 'shadow-md');
+                } else {
+                    navbar.classList.remove('py-0', 'shadow-md');
+                }
+            });
+
+            // --- 2. LIVE VOTING SIMULATOR ---
+            let candidates = [
+                { id: 'trangan', name: 'Tràng An, Ninh Bình', desc: 'Tiên phong Du lịch Xanh', votes: 15420, max: 20000, color: '#8A1538' },
+                { id: 'hoian', name: 'Phố cổ Hội An', desc: 'Chia sẻ doanh thu cộng đồng', votes: 14235, max: 20000, color: '#C5A059' },
+                { id: 'hue', name: 'Cố đô Huế', desc: 'Ứng dụng công nghệ số kể chuyện', votes: 12890, max: 20000, color: '#4a3424' }
+            ];
+            let totalVotes = 53105;
+
+            const renderVoting = () => {
+                const container = document.getElementById('voting-list');
+                container.innerHTML = '';
+                
+                // Sort by votes descending
+                const sorted = [...candidates].sort((a,b) => b.votes - a.votes);
+
+                sorted.forEach((item, index) => {
+                    const percent = Math.min((item.votes / item.max) * 100, 100);
+                    const html = `
+                        <div class="relative group">
+                            <div class="flex justify-between items-end mb-2">
+                                <div class="flex items-center gap-4">
+                                    <span class="text-3xl font-serif font-bold text-gray-300 w-8">0${index + 1}</span>
+                                    <div>
+                                        <h4 class="font-bold text-gray-900">${item.name}</h4>
+                                        <p class="text-xs text-gray-500">${item.desc}</p>
+                                    </div>
+                                </div>
+                                <div class="font-bold text-gray-700 text-lg transition-all" id="v-${item.id}">
+                                    ${item.votes.toLocaleString()}
+                                </div>
+                            </div>
+                            <div class="w-full bg-gray-100 rounded-full h-2.5 overflow-hidden">
+                                <div class="h-2.5 rounded-full transition-all duration-1000 ease-out" style="width: ${percent}%; background-color: ${item.color}"></div>
+                            </div>
+                            <button onclick="castVote('${item.id}')" class="absolute top-2 right-0 md:-right-6 opacity-100 md:opacity-0 group-hover:opacity-100 bg-white border border-gray-300 text-gray-700 px-3 py-1 rounded text-xs font-bold hover:bg-brand-red hover:text-white hover:border-brand-red transition-all shadow-sm">
+                                +1 Vote
+                            </button>
+                        </div>
+                    `;
+                    container.innerHTML += html;
+                });
+                document.getElementById('total-votes').innerText = totalVotes.toLocaleString();
+            };
+
+            // Expose vote function to global scope
+            window.castVote = (id) => {
+                const target = candidates.find(c => c.id === id);
+                if(target) {
+                    target.votes += 1;
+                    totalVotes += 1;
+                    renderVoting();
+                    // Small pop effect on number
+                    const numEl = document.getElementById(`v-${id}`);
+                    if(numEl) {
+                        numEl.style.transform = 'scale(1.2)';
+                        numEl.style.color = '#8A1538';
+                        setTimeout(() => {
+                            numEl.style.transform = 'scale(1)';
+                            numEl.style.color = '';
+                        }, 300);
+                    }
+                }
+            };
+
+            // Simulate live increments
+            setInterval(() => {
+                const randomId = candidates[Math.floor(Math.random() * candidates.length)].id;
+                castVote(randomId);
+            }, 5000); // Random vote every 5 seconds
+            
+            renderVoting();
+
+            // --- 3. E-MAGAZINE TABS ---
+            const tabs = document.querySelectorAll('.ch-tab');
+            const contents = document.querySelectorAll('.ch-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Reset active states
+                    tabs.forEach(t => {
+                        t.classList.remove('bg-brand-red', 'text-white', 'border-brand-red');
+                        t.classList.add('border-gray-200', 'text-gray-500');
+                    });
+                    contents.forEach(c => c.classList.add('hidden'));
+
+                    // Set active tab
+                    tab.classList.remove('border-gray-200', 'text-gray-500');
+                    tab.classList.add('bg-brand-red', 'text-white', 'border-brand-red');
+                    
+                    // Show content
+                    const target = tab.getAttribute('data-target');
+                    document.getElementById(target).classList.remove('hidden');
+                });
+            });
+
+            // --- 4. OCOP FILTER GRID ---
+            const ocopData = [
+                { title: 'Lụa Vạn Phúc', tag: 'Thủ công', loc: 'Hà Nội', cat: 'craft', img: 'https://images.unsplash.com/photo-1596430372271-255d4b83ea36?auto=format&fit=crop&w=400&q=80', rate: '4★' },
+                { title: 'Trà Sen Tây Hồ', tag: 'Ẩm thực', loc: 'Hà Nội', cat: 'food', img: 'https://images.unsplash.com/photo-1627429819875-1e35fa8da991?auto=format&fit=crop&w=400&q=80', rate: '5★' },
+                { title: 'Gốm Bát Tràng', tag: 'Thủ công', loc: 'Hà Nội', cat: 'craft', img: 'https://images.unsplash.com/photo-1610991950348-18e40498bce9?auto=format&fit=crop&w=400&q=80', rate: '4★' },
+                { title: 'Cà phê Khe Sanh', tag: 'Ẩm thực', loc: 'Quảng Trị', cat: 'food', img: 'https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=400&q=80', rate: '4★' }
+            ];
+
+            const renderOCOP = (filterStr) => {
+                const grid = document.getElementById('ocop-grid');
+                grid.innerHTML = '';
+                
+                const filtered = filterStr === 'all' ? ocopData : ocopData.filter(i => i.cat === filterStr);
+                
+                filtered.forEach(item => {
+                    grid.innerHTML += `
+                        <div class="bg-white/10 backdrop-blur rounded-lg p-4 border border-white/20 hover:bg-white/20 transition-all cursor-pointer group">
+                            <div class="aspect-square rounded mb-4 overflow-hidden relative">
+                                <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                <div class="absolute top-2 right-2 bg-green-600 text-white text-[10px] font-bold px-2 py-1 rounded">OCOP ${item.rate}</div>
+                            </div>
+                            <h4 class="text-[#e7d8b5] font-bold mb-1">${item.title}</h4>
+                            <p class="text-xs text-gray-400 mb-3"><i class="fa-solid fa-tag text-brand-gold mr-1"></i> ${item.tag} &bull; ${item.loc}</p>
+                            <div class="text-white text-sm font-semibold flex justify-between items-center group-hover:text-brand-gold transition-colors">
+                                Chi tiết <i class="fa-solid fa-arrow-right"></i>
+                            </div>
+                        </div>
+                    `;
+                });
+            };
+
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    // UI update
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-brand-gold', 'text-brand-dark');
+                        b.classList.add('border-white/30', 'text-white');
+                    });
+                    e.target.classList.add('bg-brand-gold', 'text-brand-dark');
+                    e.target.classList.remove('border-white/30', 'text-white');
+                    
+                    // Logic update
+                    renderOCOP(e.target.getAttribute('data-filter'));
+                });
+            });
+            renderOCOP('all'); // Init
+
+            // --- 5. CHART.JS INITIALIZATION ---
+            const ctx = document.getElementById('mediaChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Truyền hình', 'Báo Điện tử', 'Mạng Xã hội', 'Sự kiện Offline'],
+                    datasets: [{
+                        label: 'Lượt tiếp cận kỳ vọng (Triệu)',
+                        data: [5, 12, 25, 1.5],
+                        backgroundColor: [
+                            '#4a3424', // Nâu
+                            '#8A1538', // Đỏ
+                            '#C5A059', // Vàng
+                            '#1e293b'  // Xanh
+                        ],
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false, // MANDATORY for chart container control
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.parsed.y + ' Triệu Impression';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: { 
+                            beginAtZero: true,
+                            grid: { color: '#e5e7eb' },
+                            ticks: { color: '#6b7280' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#4b5563', font: { weight: 'bold' } }
+                        }
+                    }
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>
